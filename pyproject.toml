@@ -1,0 +1,45 @@
+[build-system]
+requires      = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name        = "netbsd-builder"
+version     = "1.0.0"
+description = "Python front-end for building NetBSD OS from source using build.sh"
+readme      = "README.md"
+license     = { text = "BSD-2-Clause" }
+requires-python = ">=3.8"
+
+keywords = ["netbsd", "build", "cross-compilation", "os", "bsd"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Operating System",
+]
+
+# tomli is only needed for Python < 3.11 (tomllib is built-in from 3.11)
+dependencies = [
+    "tomli>=1.1.0; python_version < '3.11'",
+]
+
+[project.scripts]
+netbsd-build = "netbsd_builder.cli:main"
+
+[project.urls]
+Homepage      = "https://www.netbsd.org"
+Documentation = "https://www.netbsd.org/docs/guide/en/chap-build.html"
+Source        = "https://github.com/sandswind/netbsd-builder"
+
+[tool.setuptools.packages.find]
+include = ["netbsd_builder*"]
