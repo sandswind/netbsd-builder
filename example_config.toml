@@ -1,0 +1,80 @@
+# =============================================================================
+# example_config.toml — Sample NetBSD Builder configuration file
+#
+# Pass to the builder with:
+#   netbsd-build -c example_config.toml build
+#   ./build_netbsd.sh -c example_config.toml build
+#
+# Reference: https://www.netbsd.org/docs/guide/en/chap-build.html
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Source tree
+# ---------------------------------------------------------------------------
+src_dir   = "/usr/src"          # Root of the NetBSD source tree
+
+# ---------------------------------------------------------------------------
+# Target platform
+# ---------------------------------------------------------------------------
+machine      = "amd64"          # MACHINE  (see BUILDING(8) -m flag)
+machine_arch = "x86_64"         # MACHINE_ARCH (auto-derived if left empty "")
+
+# ---------------------------------------------------------------------------
+# Output directories
+# ---------------------------------------------------------------------------
+dest_dir    = "/build/dest"     # DESTDIR   (build.sh -D)
+tools_dir   = "/build/tools"    # TOOLDIR   (build.sh -T)
+obj_dir     = "/build/obj"      # MAKEOBJDIRPREFIX (build.sh -M)
+release_dir = "/build/release"  # RELEASEDIR (build.sh -R)
+
+# ---------------------------------------------------------------------------
+# Build operation
+# One of: tools, obj, build, distribution, release,
+#         kernel, releasekernel, sets, sourcesets, install
+# ---------------------------------------------------------------------------
+operation = "build"
+
+# Kernel config name — only used when operation = "kernel" or "releasekernel"
+# kernel_config = "GENERIC"
+
+# Install destination — only used when operation = "install"
+# install_dir = "/"
+
+# ---------------------------------------------------------------------------
+# Parallelism & verbosity
+# ---------------------------------------------------------------------------
+jobs         = 4                # Parallel make jobs (-j)
+make_verbose = 2                # MAKEVERBOSE: 0=quiet, 1=descriptive, 2=full
+
+# ---------------------------------------------------------------------------
+# Feature flags  (MK* variables)
+# ---------------------------------------------------------------------------
+mk_crypto   = true              # MKCRYPTO   — include cryptographic code
+mk_x11      = false             # MKX11      — build X11R6
+mk_update   = false             # MKUPDATE   — skip up-to-date installs
+mk_unprived = true              # MKUNPRIVED — unprivileged install mode
+mk_obj_dirs = true              # MKOBJDIRS  — auto-create object dirs
+
+# ---------------------------------------------------------------------------
+# Misc flags
+# ---------------------------------------------------------------------------
+clean       = false             # Remove DESTDIR/TOOLDIR before build (-r)
+expert_mode = false             # Bypass sanity checks (-E) — use with care
+dry_run     = false             # Show commands only, do not execute (-n)
+verbose     = false             # Enable DEBUG-level Python logging
+
+# Build ID appended to object dir names and nbmake wrapper name (-B)
+# build_id = "my-build"
+
+# ---------------------------------------------------------------------------
+# Extra make variables  (forwarded via build.sh -V)
+# ---------------------------------------------------------------------------
+[extra_vars]
+# MKLINT  = "no"
+# MKMAN   = "yes"
+# MKSHARE = "yes"
+
+# ---------------------------------------------------------------------------
+# Variables to unset in the nbmake wrapper  (forwarded via build.sh -Z)
+# ---------------------------------------------------------------------------
+unset_vars = []
